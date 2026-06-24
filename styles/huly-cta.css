@@ -1,0 +1,173 @@
+/* ============================================================
+ *  Shared: homepage logo + "Huly-style" glowing CTA
+ *  Ported verbatim from styles/home.css so the other pages
+ *  (how-we-work, kiwebank) can use the same brand logo and CTA
+ *  as the homepage. The homepage keeps its own copy in home.css.
+ * ========================================================== */
+
+/* ---- Brand logo (transparent PNG cutout — no blend needed) ---- */
+.logo {
+  height: 38px;
+  width: auto;
+  user-select: none;
+}
+/* override midu-base's `.brand img { width:26px; height:26px }` so the
+   logo keeps its natural aspect ratio inside .brand */
+.brand .logo {
+  width: auto;
+  height: 38px;
+}
+
+/* ===== Huly-style glowing CTA ===== */
+.huly-wrap {
+  position: relative;
+  display: inline-flex;
+  z-index: 1;
+}
+.huly-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 40px;
+  border-radius: 999px;
+  border: none; /* no outline */
+  background: #d1d1d1;
+  color: #5a250a;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow: hidden; /* clip the inner light to the pill */
+  isolation: isolate;
+  z-index: 1;
+}
+.huly-btn__label,
+.huly-btn svg {
+  position: relative;
+  z-index: 2;
+}
+.huly-btn svg {
+  width: 17px;
+  height: 9px;
+  color: #5a250a;
+}
+
+/* warm light inside the button — rests on the RIGHT, slides LEFT on hover */
+.huly-btn__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 204px;
+  height: 100%;
+  transform: translate(-50%, -50%) translateX(46px);
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.huly-wrap:hover .huly-btn__light {
+  transform: translate(-50%, -50%) translateX(-46px);
+}
+.huly-btn__light::before {
+  /* bright warm core */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 121px;
+  height: 121px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    #fffff5 3.5%,
+    #ffaa81 26.5%,
+    #ffda9f 37.5%,
+    rgba(255, 170, 129, 0.5) 49%,
+    rgba(210, 106, 58, 0) 92.5%
+  );
+}
+.huly-btn__light::after {
+  /* soft wide glow */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 204px;
+  height: 103px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    43.3% 44.23% at 50% 49.51%,
+    #fffff7 29%,
+    #fffacd 48.5%,
+    #f4d2bf 60.71%,
+    rgba(214, 211, 210, 0) 100%
+  );
+  filter: blur(5px);
+}
+
+/* haze glow that bleeds OUTSIDE the pill — follows the light */
+.huly-haze {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 160%;
+  transform: translate(-50%, -50%) translateX(48px);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 226, 176, 0.85) 0%,
+    rgba(255, 178, 116, 0.5) 38%,
+    rgba(255, 150, 90, 0.18) 62%,
+    rgba(255, 150, 90, 0) 80%
+  );
+  filter: blur(15px);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.huly-wrap:hover .huly-haze {
+  transform: translate(-50%, -50%) translateX(-48px);
+}
+/* deep orange haze sitting BELOW the button */
+.huly-orange {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 260%;
+  transform: translate(-50%, -50%) translateX(50px);
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(246, 135, 31, 0.85) 0%,
+    rgba(246, 135, 31, 0.45) 40%,
+    rgba(224, 86, 14, 0.18) 65%,
+    rgba(224, 86, 14, 0) 82%
+  );
+  filter: blur(26px);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.huly-wrap:hover .huly-orange {
+  transform: translate(-50%, -50%) translateX(-50px);
+}
+
+/* ---- CTA placement: nav bar on desktop, inside the menu on mobile ----
+   Mirrors the btn-light .nav-cta / .mp-cta behavior in midu-base.css, but
+   for the huly-wrap CTA. (Higher specificity than the bare .huly-wrap rule
+   so the desktop default is correctly hidden inside the menu.) */
+.huly-wrap.mp-cta {
+  display: none;
+}
+@media (max-width: 900px) {
+  .huly-wrap.nav-cta {
+    display: none;
+  }
+  .huly-wrap.mp-cta {
+    display: inline-flex;
+  }
+}

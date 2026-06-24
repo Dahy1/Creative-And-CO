@@ -1,0 +1,292 @@
+/* ============================================================
+ *  Shared site footer — the homepage footer, reused on every page
+ *  via <SiteFooter/>. Ported from styles/home.css. Tokens are
+ *  scoped to .footer so it renders identically on pages that use a
+ *  different palette (how-we-work, kiwebank, contact).
+ * ========================================================== */
+
+.footer {
+  --white: #ffffff;
+  --muted: #9b9b9b;
+  --orange: #f6871f;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.62) 26%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+  color: var(--white);
+  padding: 120px 46px 40px;
+  overflow: hidden;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: 120%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    50% 50% at 50% 100%,
+    rgba(246, 135, 31, 0.13) 0%,
+    rgba(246, 135, 31, 0.05) 45%,
+    rgba(246, 135, 31, 0) 75%
+  );
+  pointer-events: none;
+}
+.footer-container {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 60px;
+  align-items: start;
+  padding-bottom: 110px;
+}
+
+/* slogan */
+.slogan p {
+  /* reset the browser default <p> margin so the heading keeps its tight
+     line spacing on pages whose CSS has no global margin reset (e.g. contact) */
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: clamp(54px, 7.6vw, 118px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: var(--white);
+}
+.slogan-words {
+  position: relative;
+  height: 1.06em;
+}
+.slogan-words span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  background: linear-gradient(95deg, #f6871f 0%, #c0824f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.9s ease, filter 0.9s ease;
+  will-change: opacity, filter;
+}
+.slogan-words span.on {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.footer-contact {
+  margin-top: 56px;
+}
+.contact-label {
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.contact-link {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: clamp(18px, 2.2vw, 26px);
+  color: var(--white);
+}
+
+/* rolling-text hover */
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  text-decoration: none;
+  color: inherit;
+  line-height: 1.25;
+}
+.roll-inner {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.roll-clone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--orange);
+}
+.roll:hover .roll-inner,
+.roll:focus-visible .roll-inner {
+  transform: translateY(-100%);
+}
+
+/* branches: live clock + office info */
+.branches {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  padding-top: 10px;
+}
+.branch {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.clock {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+}
+.clock::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--orange);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.clock .hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hand-hour {
+  height: 11px;
+  background: var(--white);
+}
+.hand-minute {
+  height: 16px;
+  background: var(--orange);
+}
+.branch-country {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+.branch-address p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.branch-phone {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #cfcfcf;
+  margin-top: 8px;
+}
+
+/* bottom row */
+.footer-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.socials-title {
+  font-family: "Urbanist", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.socials-list {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+.socials-list a {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+}
+.copyright {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* scroll-in reveal (SiteFooter adds .in-view) */
+.footer [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.footer.in-view [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    padding: 80px 22px 30px;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 70px;
+    padding-bottom: 70px;
+  }
+  .footer-contact {
+    margin-top: 40px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+}
+
+/* reduced motion: show everything, no animation */
+@media (prefers-reduced-motion: reduce) {
+  .footer [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .slogan-words span {
+    transition: none !important;
+  }
+  .roll-inner,
+  .clock .hand {
+    transition: none !important;
+  }
+}

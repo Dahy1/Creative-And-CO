@@ -1,0 +1,260 @@
+/* ============================================================
+ *  Home page — morphing dropdown nav menu
+ *  Ported from styles/midu-base.css so the home page can use the
+ *  same pill-that-expands menu as the other pages, without pulling
+ *  in the rest of the midu base styles. Scoped to the menu classes.
+ * ========================================================== */
+
+/* Tokens the menu needs (values mirror midu-base.css). Set on the
+   menu root so they cascade only to the menu, never the whole page. */
+.nav-menu {
+  --menu-ink: #f6f5f3;
+  --menu-muted: rgba(246, 245, 243, 0.55);
+  --menu-line: rgba(246, 245, 243, 0.1);
+  --menu-accent-2: #ff8a3d;
+}
+
+/* ---- Top nav bar (mirrors the fixed bar used on the other pages) ----
+   The home nav lives at the top level now (sibling of #cc-page), so the
+   expanding pill overlays the page instead of being trapped inside the
+   #stage stacking context. `align-items: flex-start` keeps the logo and
+   CTA pinned to the top while the pill grows downward (no vertical jump).
+   Note: opacity/transform are intentionally left to home.css so the
+   page's own intro reveal (body.cc-ready .nav) still drives the nav. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 4vw, 46px);
+  pointer-events: none;
+}
+.nav > * {
+  pointer-events: auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* push the hero clear of the now-fixed nav bar */
+.hero {
+  padding-top: 132px;
+}
+
+/* ---- Morphing menu: the pill expands into itself ---- */
+.nav-menu {
+  position: relative;
+  z-index: 90;
+  color: var(--menu-ink);
+  font-family: inherit;
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid var(--menu-line);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0);
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease,
+    box-shadow 0.4s ease;
+  will-change: width;
+  width: 252px;
+}
+.nav-menu.open {
+  width: 490px;
+  border-radius: 16px;
+  background: rgba(15, 15, 17, 0.92);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
+}
+.nm-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 13px 20px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: padding 0.4s ease;
+}
+.nav-menu.open .nm-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nm-head .menu {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+}
+.nm-head .menu svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+}
+.nm-head .slots {
+  font-size: 14px;
+  color: var(--menu-muted);
+}
+.nm-label-midu,
+.nm-label-close {
+  display: none;
+}
+.nav-menu.open .nm-label-menu {
+  display: none;
+}
+.nav-menu.open .nm-label-midu {
+  display: inline;
+}
+/* in-panel "Get in touch" — only shown inside the mobile menu */
+.mp-cta {
+  display: none;
+}
+.nm-body {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 8px;
+  transition:
+    max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
+    padding 0.4s ease;
+}
+.nav-menu.open .nm-body {
+  max-height: 560px;
+  opacity: 1;
+  padding-bottom: 8px;
+}
+.mp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--menu-ink);
+  text-decoration: none;
+  transition: background 0.22s ease;
+}
+.mp-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.nm-body .mp-row + .mp-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mp-row img {
+  width: 95px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 16px;
+  flex: none;
+}
+.mp-sep {
+  height: 1px;
+  margin: 10px 14px;
+  background: var(--menu-line);
+}
+.mp-social {
+  padding: 4px 16px 18px;
+}
+.mp-soc-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 12px;
+}
+.mp-social a {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: var(--menu-ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mp-social a:hover {
+  color: var(--menu-accent-2);
+}
+
+/* page dim while the menu is open */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(4, 4, 5, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+html.menu-open .menu-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+
+/* ---- Mobile nav (mirrors the how-we-work / midu-base nav exactly):
+   the pill anchors to the top-right, the in-bar CTA is hidden and the CTA
+   moves into the open menu, and the open label reads "Close". ---- */
+@media (max-width: 900px) {
+  .nav {
+    padding: 16px 20px;
+  }
+  .hero {
+    padding-top: 96px;
+  }
+  .huly-wrap.nav-cta {
+    display: none;
+  }
+  .nav-menu {
+    position: fixed;
+    top: 14px;
+    right: 20px;
+    left: auto;
+    width: 100px;
+  }
+  .nav-menu .slots {
+    display: none;
+  }
+  .nm-head {
+    padding: 11px 17px;
+    justify-content: flex-end;
+  }
+  .nav-menu.open {
+    width: min(88vw, 360px);
+  }
+  .nav-menu.open .nm-label-midu {
+    display: none;
+  }
+  .nav-menu.open .nm-label-close {
+    display: inline;
+  }
+  .mp-row {
+    font-size: 20px;
+  }
+  .mp-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 16px 16px;
+  }
+  .mp-social {
+    padding: 0;
+  }
+  .huly-wrap.mp-cta {
+    display: inline-flex;
+    flex: none;
+  }
+}
